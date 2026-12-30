@@ -5,6 +5,14 @@ Todas as mudanças notáveis deste projeto serão documentadas neste arquivo.
 O formato é baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/),
 e este projeto adota versionamento semântico.
 
+## [0.4.0-alpha] - 2026-12-29
+
+### Adicionado
+- `/diario`: formulário de Diário Rápido conectado ao `dailyLogsRepo` com seletor de data (sem datas futuras), contador de evacuações, escala de Bristol 1–7 com legenda, urgência, muco, sangue (0–3), dor/fadiga/estresse (0–10), menstruação, observações, salvar/excluir e histórico recente de 7 dias clicável.
+- `/`: resumo do dia de hoje (métricas do registro ou convite "Registrar hoje") e total de dias registrados nos últimos 7 dias com atalhos.
+- Helper de datas locais em `src/lib/date.ts`.
+- Versão do app para `0.4.0-alpha`.
+
 ## [0.3.1-alpha] - 2026-12-29
 
 ### Alterado
