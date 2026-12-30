@@ -3,6 +3,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { AppShell } from "@/components/layout/AppShell";
 import { ServiceWorkerRegister } from "@/components/layout/ServiceWorkerRegister";
+import { StatusBarSync } from "@/components/layout/StatusBarSync";
 import { ThemeProvider } from "@/components/theme/theme-provider";
 import { ThemeScript } from "@/components/theme/theme-script";
 
@@ -53,6 +54,7 @@ export default function RootLayout({
       <body className="min-h-full antialiased">
         <ThemeProvider>
           <AppShell>{children}</AppShell>
+          <StatusBarSync />
         </ThemeProvider>
         <ServiceWorkerRegister />
       </body>

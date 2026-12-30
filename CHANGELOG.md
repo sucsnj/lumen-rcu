@@ -5,6 +5,14 @@ Todas as mudanças notáveis deste projeto serão documentadas neste arquivo.
 O formato é baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/),
 e este projeto adota versionamento semântico.
 
+## [1.1.1] - 2026-12-30
+
+### Adicionado
+- `@capacitor/status-bar@8.0.6` e `StatusBarSync`: no ambiente nativo, `setOverlaysWebView({ overlay: false })` e sincronização da cor/estilo da barra de status com o tema (Light `#F1ECE6` + ícones escuros; Dark `#181617` + ícones claros).
+- Utilitários `.pt-safe` / `.pb-safe` em `globals.css` com `env(safe-area-inset-top|bottom)`; `AppHeader` com fundo sólido `bg-bg` cobrindo a área da barra de status e `BottomNav` com fundo sólido `bg-surface` e padding inferior de gestos.
+- `assets/icon-{only,foreground,background}.png` (1024×1024, gerados por `scripts/generate-android-icons.mjs`) e `@capacitor/assets` (`npx capacitor-assets generate --android`), gerando 48 recursos em `android/app/src/main/res/mipmap-*`, incluindo ícone adaptativo com fundo sálvia integral e foreground com margem de safe zone.
+- Versão do app para `1.1.1`.
+
 ## [1.1.0] - 2026-12-29
 
 ### Adicionado

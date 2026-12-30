@@ -18,13 +18,13 @@ export function BottomNav() {
   return (
     <nav
       aria-label="Navegação principal"
-      className="fixed bottom-0 left-0 right-0 z-50 border-t border-border/80 bg-surface/95 backdrop-blur md:sticky md:top-0 md:z-30 md:flex md:h-screen md:w-60 md:shrink-0 md:flex-col md:border-r md:border-t-0 md:bg-bg/95"
+      className="fixed bottom-0 left-0 right-0 z-50 border-t border-border/80 bg-surface md:sticky md:top-0 md:z-30 md:flex md:h-screen md:w-60 md:shrink-0 md:flex-col md:border-r md:border-t-0 md:bg-bg"
     >
       <div className="hidden px-6 pb-4 pt-6 md:block">
         <p className="text-xs font-semibold tracking-[0.18em] text-muted uppercase">Lúmen</p>
         <p className="mt-1 text-sm text-muted">Navegação</p>
       </div>
-      <div className="mx-auto grid h-[76px] w-full max-w-md grid-cols-5 px-2 pb-[env(safe-area-inset-bottom)] md:mx-0 md:flex md:h-auto md:max-w-none md:flex-1 md:flex-col md:gap-1 md:px-3 md:pb-6">
+      <div className="mx-auto grid min-h-[76px] w-full max-w-md grid-cols-5 px-2 pb-safe md:mx-0 md:flex md:h-auto md:max-w-none md:flex-1 md:flex-col md:gap-1 md:px-3 md:pb-6">
         {items.map((item) => {
           const active = pathname === item.href;
           const Icon = item.icon;
