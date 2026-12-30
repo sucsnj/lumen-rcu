@@ -22,6 +22,8 @@ Interface intuitiva e acolhedora (dark/light), voltada ao público feminino, com
 - Ao concluir uma fase, atualizar `PROJECT_STATUS.md` (máximo 80 linhas) e registrar mudanças no `CHANGELOG.md`.
 - Não implementar funcionalidades fora do escopo da fase solicitada.
 - Antes de concluir qualquer alteração futura, rode `npm run check`.
+- Sempre dê uma sugestão de mensagem de commit ao finalizar.
+- Atualize a versão do app sempre que for necessário.
 
 <!-- BEGIN:nextjs-agent-rules -->
 
