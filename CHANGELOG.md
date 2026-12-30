@@ -5,6 +5,19 @@ Todas as mudanças notáveis deste projeto serão documentadas neste arquivo.
 O formato é baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/),
 e este projeto adota versionamento semântico.
 
+## [1.1.0] - 2026-12-29
+
+### Adicionado
+- Vitest 5.1.2 (`environment: 'node'`, alias `@/`), scripts `test`, `test:watch` e portão `check` (`npm test && npm run build`).
+- Testes de integração em `src/db/__tests__/`: `dailyLogsRepo`, `mealLogsRepo`, `periodsAndMedsRepo`, `appointmentsRepo` e `backup` (exportar/importar `.sqlite` entre tabelas), com banco limpo em memória via `resetDbForTests()` no `beforeEach`.
+- Extração das regras puras de agregação do relatório para `src/lib/reportMetrics.ts` e testes em `src/lib/__tests__/reportMetrics.test.ts` (período vazio sem `NaN`, médias/contagens e ordenação de gatilhos).
+
+### Alterado
+- `src/components/report/MedicalReport.tsx` passou a consumir `computeDailyStats`, `computeTopTriggerTags` e `overlapsRange` sem alteração visual.
+- `@types/node` atualizado para `^22` e `package.json` com `"type": "module"` (elimina aviso do loader do Vitest).
+- `AGENTS.md`: regra "Antes de concluir qualquer alteração futura, rode `npm run check`."
+- Versão do app para `1.1.0`.
+
 ## [1.0.0] - 2026-12-29
 
 ### Adicionado

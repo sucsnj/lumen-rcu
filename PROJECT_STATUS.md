@@ -1,7 +1,7 @@
 # Project Status — Lúmen
 
-- **Versão atual:** 1.0.0 (v1 pronta para uso pessoal)
-- **Fase atual:** Fase 6 concluída (PWA Offline-First + base Capacitor Android)
+- **Versão atual:** 1.1.0 (v1 pronta para uso pessoal)
+- **Fase atual:** Fase 7 concluída (Suíte Vitest + portão `npm run check`)
 
 ## O que funciona
 - Base Next.js + TS strict + Tailwind v4, exportação estática (`output: 'export'`).
@@ -14,6 +14,8 @@
 - `/ajustes`: exportar/importar backup `.sqlite` com confirmação, seletor de tema e aviso 100% local.
 - PWA: manifest, ícones 192/512 + SVG, service worker offline-first com pré-cache dos `.wasm` e do shell.
 - Capacitor 8.7.2 configurado (`app.lumen.rcu`, `webDir: out`, `androidScheme: https`) com `android/` inicializado.
+- Testes Vitest (Node + `sql.js` em memória): repositórios, backup `.sqlite` e métricas puras do relatório (15 testes); extração pura em `src/lib/reportMetrics.ts`.
+- Portão único `npm run check` (`npm test && npm run build`) antes de deploy ou `cap sync`.
 
 ## Próximos passos (fora da v1)
 - Gerar APK/Android App Bundle quando houver Android Studio/SDK: `npm run cap:sync` e `npm run cap:open` (ou `npx cap build android`).
@@ -27,3 +29,4 @@
 - **Fase 4 — Alimentação/Saúde:** refeições, gatilhos, períodos e medicações. (concluída)
 - **Fase 5 — Consultas/PDF/Backup:** consultas, exames, modo médico e backup local. (concluída)
 - **Fase 6 — PWA & Capacitor/Android:** manifest, ícones, SW offline, base Android. (concluída)
+- **Fase 7 — Testes Vitest:** integração do banco, backup e métricas do relatório + `npm run check`. (concluída)

@@ -9,6 +9,7 @@ import { listMedications } from "@/db/repositories/medicationsRepo";
 import { listAppointmentsExams } from "@/db/repositories/appointmentsRepo";
 import { listMealLogsByDateRange } from "@/db/repositories/mealLogsRepo";
 import { formatShortDate, shiftIsoDate, todayIso } from "@/lib/date";
+import { computeDailyStats, computeTopTriggerTags, overlapsRange } from "@/lib/reportMetrics";
 import { StatusBadge } from "@/components/health/statusBadge";
 
 type WindowDays = 30 | 90;
@@ -20,17 +21,6 @@ interface ReportData {
   dailyLogs: DailyLog[];
   appointments: AppointmentExam[];
   topTags: { tag: string; count: number }[];
-}
-
-function avg(values: number[]): string {
-  if (values.length === 0) return "—";
-  return (values.reduce((a, b) => a + b, 0) / values.length).toFixed(1).replace(".", ",");
-}
-
-function overlapsRange(start: string, end: string | null, rangeStart: string, rangeEnd: string): boolean {
-  if (start > rangeEnd) return false;
-  if (end !== null && end < rangeStart) return false;
-  return true;
 }
 
 async function buildReport(windowDays: WindowDays): Promise<ReportData> {
@@ -45,16 +35,7 @@ async function buildReport(windowDays: WindowDays): Promise<ReportData> {
     listMealLogsByDateRange(start, today),
   ]);
 
-  const tagCounts = new Map<string, number>();
-  for (const meal of meals) {
-    for (const tag of meal.triggerTags) {
-      tagCounts.set(tag, (tagCounts.get(tag) ?? 0) + 1);
-    }
-  }
-  const topTags = [...tagCounts.entries()]
-    .map(([tag, count]) => ({ tag, count }))
-    .sort((a, b) => b.count - a.count)
-    .slice(0, 5);
+  const topTags = computeTopTriggerTags(meals);
 
   return {
     currentPeriod,
@@ -94,11 +75,12 @@ export function MedicalReport() {
   const today = todayIso();
   const rangeStart = shiftIsoDate(today, -(days - 1));
 
-  const bloodDays = data ? data.dailyLogs.filter((l) => l.blood > 0).length : 0;
-  const urgencyDays = data ? data.dailyLogs.filter((l) => l.urgency).length : 0;
-  const menstruatingDays = data ? data.dailyLogs.filter((l) => l.menstruating).length : 0;
-  const avgBowel = data ? avg(data.dailyLogs.map((l) => l.bowelMovements)) : "—";
-  const avgPain = data ? avg(data.dailyLogs.map((l) => l.abdominalPain)) : "—";
+  const stats = data ? computeDailyStats(data.dailyLogs) : null;
+  const bloodDays = stats?.bloodDays ?? 0;
+  const urgencyDays = stats?.urgencyDays ?? 0;
+  const menstruatingDays = stats?.menstruatingDays ?? 0;
+  const avgBowel = stats?.avgBowelMovements ?? "—";
+  const avgPain = stats?.avgAbdominalPain ?? "—";
 
   return (
     <div className="space-y-6">
