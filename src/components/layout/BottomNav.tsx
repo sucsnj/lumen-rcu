@@ -18,9 +18,9 @@ export function BottomNav() {
   return (
     <nav
       aria-label="Navegação principal"
-      className="fixed inset-x-0 bottom-0 z-30 border-t border-border/80 bg-surface/95 backdrop-blur"
+      className="fixed bottom-0 left-0 right-0 z-50 border-t border-border/80 bg-surface/95 backdrop-blur"
     >
-      <div className="mx-auto grid h-[72px] w-full max-w-lg grid-cols-5 px-2 pb-[env(safe-area-inset-bottom)]">
+      <div className="mx-auto grid h-[76px] w-full max-w-md grid-cols-5 px-2 pb-[env(safe-area-inset-bottom)]">
         {items.map((item) => {
           const active = pathname === item.href;
           const Icon = item.icon;
@@ -40,7 +40,7 @@ export function BottomNav() {
               >
                 <Icon size={20} aria-hidden="true" strokeWidth={active ? 2.2 : 1.8} />
               </span>
-              <span>{item.label}</span>
+              <span className="leading-none">{item.label}</span>
             </Link>
           );
         })}

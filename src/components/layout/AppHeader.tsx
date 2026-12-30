@@ -3,10 +3,10 @@ import { ThemeToggle } from "@/components/theme/theme-toggle";
 
 export function AppHeader() {
   return (
-    <header className="sticky top-0 z-30 border-b border-border/80 bg-bg/90 backdrop-blur">
-      <div className="mx-auto flex h-16 w-full max-w-lg items-center justify-between px-5">
+    <header className="sticky top-0 z-40 border-b border-border/80 bg-bg/90 backdrop-blur">
+      <div className="mx-auto flex h-16 w-full max-w-md items-center justify-between px-4">
         <div className="flex items-center gap-3">
-          <div className="flex h-9 w-9 items-center justify-center rounded-2xl bg-accent-soft text-accent">
+          <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-accent-soft text-accent shadow-sm">
             <Sparkles size={18} aria-hidden="true" />
           </div>
           <div className="leading-tight">

@@ -4,7 +4,7 @@ import { ArrowRight, NotebookPen, ShieldCheck } from "lucide-react";
 export default function Home() {
   return (
     <div className="space-y-6">
-      <section className="space-y-2">
+      <section className="space-y-2 px-1">
         <p className="text-sm font-medium text-primary">Olá, bem-vinda</p>
         <h1 className="text-3xl font-semibold tracking-tight text-text">Hoje</h1>
         <p className="text-sm leading-6 text-muted">
@@ -26,10 +26,10 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="rounded-2xl border border-border bg-surface-muted p-5">
+      <section className="rounded-2xl border border-border bg-surface-muted p-5 shadow-sm">
         <div className="flex items-start justify-between gap-4">
           <div className="space-y-2">
-            <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-surface text-primary">
+            <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-surface text-primary border border-border/60">
               <NotebookPen size={20} aria-hidden="true" />
             </div>
             <h2 className="text-base font-semibold text-text">Diário rápido</h2>

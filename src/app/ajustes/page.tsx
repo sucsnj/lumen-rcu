@@ -3,7 +3,7 @@ import { Settings2 } from "lucide-react";
 export default function AjustesPage() {
   return (
     <div className="space-y-6">
-      <section className="space-y-2">
+      <section className="space-y-2 px-1">
         <p className="text-sm font-medium text-primary">Preferências</p>
         <h1 className="text-3xl font-semibold tracking-tight text-text">Ajustes</h1>
         <p className="text-sm leading-6 text-muted">
