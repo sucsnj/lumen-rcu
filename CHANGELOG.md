@@ -5,6 +5,19 @@ Todas as mudanças notáveis deste projeto serão documentadas neste arquivo.
 O formato é baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/),
 e este projeto adota versionamento semântico.
 
+## [0.3.0-alpha] - 2026-12-29
+
+### Adicionado
+- Tema dark/light com variáveis CSS semânticas (paleta acolhedora sálvia/terracota) e suporte a `.dark`.
+- `ThemeProvider`, `ThemeToggle` e script inline anti-flash com persistência em `localStorage`.
+- App shell mobile-first: `AppHeader`, `BottomNav` fixa (5 abas) e `AppShell`.
+- Páginas-casca: `/`, `/diario`, `/alimentacao`, `/saude`, `/ajustes`.
+- Dependência `lucide-react` para ícones.
+
+### Alterado
+- `src/app/layout.tsx` e `src/app/globals.css` para o novo sistema visual e navegação.
+- Versão do app para `0.3.0-alpha`.
+
 ## [0.2.0-alpha] - 2026-12-29
 
 ### Adicionado

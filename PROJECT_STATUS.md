@@ -1,25 +1,24 @@
 # Project Status — Lúmen
 
-- **Versão atual:** 0.2.0-alpha
-- **Fase atual:** Fase 1 concluída (banco local)
+- **Versão atual:** 0.3.0-alpha
+- **Fase atual:** Fase 2 concluída (UI base e tema)
 
 ## O que funciona
-- Projeto Next.js (App Router) + TypeScript strict + Tailwind CSS, exportação estática (`output: 'export'`).
-- Estrutura base de pastas (`src/app`, `src/components`, `src/db`, `src/lib`, `src/types`, `docs/adrs`).
-- Página inicial placeholder do Lúmen com suporte a dark/light mode.
-- Banco local SQLite via `sql.js` (WASM) em `src/db/` (client + schema + persistência IndexedDB).
-- Repositórios CRUD tipados: daily logs, refeições, períodos, medicações, consultas/exames.
-- Backup/export e import de bytes do banco (base para futura UI).
-- Verificação de CRUD em memória via `scripts/verify-db.mjs` (passa).
+- Base Next.js + TS strict + Tailwind, exportação estática (`output: 'export'`).
+- Banco local SQLite via `sql.js` (WASM) com persistência IndexedDB e repositórios CRUD.
+- Tema dark/light com tokens semânticos (sálvia/terracota), persistência em `localStorage` e script anti-flash.
+- App shell mobile-first: header, navegação inferior fixa (5 abas) e layout centralizado.
+- Páginas-casca: Hoje, Diário, Alimentação, Saúde, Ajustes.
+- Verificação de banco (`scripts/verify-db.mjs`) e build estático passando.
 
 ## Pendências / Próximo passo
-- **Fase 2:** UI base e tema dark/light feminino (layout, navegação, tokens visuais) sem lógica de negócio complexa.
+- **Fase 3:** Diário rápido de sintomas (formulário, salvar no banco local e listagem do dia).
 
 ## Roadmap de fases
-- **Fase 0 — Fundação:** setup do projeto, export estático, estrutura e governança. (concluída)
-- **Fase 1 — Banco local:** `sql.js` (WASM), persistência local, schema e repositórios CRUD. (concluída)
-- **Fase 2 — UI base/tema:** layout, navegação e tema dark/light feminino.
-- **Fase 3 — UI essencial:** telas de registro e visualização diária/semana com UX acolhedora.
-- **Fase 4 — PWA:** manifesto, service worker, instalação e funcionamento offline.
-- **Fase 5 — Insights locais:** resumos, filtros e correlações simples sobre os registros.
-- **Fase 6 — Capacitor/Android:** empacotamento Android, ajustes de UX mobile e build.
+- **Fase 0 — Fundação:** setup, export estático, estrutura e governança. (concluída)
+- **Fase 1 — Banco local:** `sql.js` (WASM), persistência, schema e CRUD. (concluída)
+- **Fase 2 — UI base/tema:** layout, navegação e tema dark/light feminino. (concluída)
+- **Fase 3 — Diário:** registro diário de sintomas/evacuações com persistência local.
+- **Fase 4 — Alimentação/Saúde:** refeições, períodos, medicações, consultas/exames.
+- **Fase 5 — PWA:** manifesto, service worker, instalação e offline.
+- **Fase 6 — Capacitor/Android:** empacotamento Android e ajustes mobile.
