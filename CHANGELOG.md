@@ -5,6 +5,15 @@ Todas as mudanças notáveis deste projeto serão documentadas neste arquivo.
 O formato é baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/),
 e este projeto adota versionamento semântico.
 
+## [1.1.2] - 2026-12-30
+
+### Corrigido
+- Exportação de backup em `/ajustes`: no Android/Capacitor, o `.sqlite` é salvo em `Directory.Cache` (base64) e compartilhado via `@capacitor/share` (`Share.share` com URI), permitindo salvar em Downloads/Drive/WhatsApp; na Web/PWA mantém o download por `Blob` + `<a download>`.
+
+### Adicionado
+- Dependências `@capacitor/filesystem@^8.1.7` e `@capacitor/share@^8.0.4` (alinhadas ao Capacitor 8).
+- Versão do app para `1.1.2`.
+
 ## [1.1.1] - 2026-12-30
 
 ### Adicionado

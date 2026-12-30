@@ -2,11 +2,23 @@
 
 import { useRef, useState } from "react";
 import { Download, Palette, Upload } from "lucide-react";
+import { Capacitor } from "@capacitor/core";
+import { Directory, Filesystem } from "@capacitor/filesystem";
+import { Share } from "@capacitor/share";
 import { exportBackupBytes, importBackupBytes } from "@/db/client";
 import { useTheme } from "@/components/theme/theme-provider";
 import { todayIso } from "@/lib/date";
 
 type Feedback = { kind: "success" | "error"; message: string } | null;
+
+function bytesToBase64(bytes: Uint8Array): string {
+  let binary = "";
+  const chunkSize = 0x8000;
+  for (let i = 0; i < bytes.length; i += chunkSize) {
+    binary += String.fromCharCode(...bytes.subarray(i, i + chunkSize));
+  }
+  return btoa(binary);
+}
 
 export function SettingsPanel() {
   const { theme, setTheme, mounted } = useTheme();
@@ -19,18 +31,39 @@ export function SettingsPanel() {
     setFeedback(null);
     try {
       const bytes = await exportBackupBytes();
-      const copy = new Uint8Array(bytes.byteLength);
-      copy.set(bytes);
-      const blob = new Blob([copy], { type: "application/x-sqlite3" });
-      const url = URL.createObjectURL(blob);
-      const link = document.createElement("a");
-      link.href = url;
-      link.download = `lumen-backup-${todayIso()}.sqlite`;
-      document.body.appendChild(link);
-      link.click();
-      link.remove();
-      URL.revokeObjectURL(url);
-      setFeedback({ kind: "success", message: "Backup baixado com sucesso." });
+      const fileName = `lumen-backup-${todayIso()}.sqlite`;
+
+      if (Capacitor.isNativePlatform()) {
+        const base64Data = bytesToBase64(bytes);
+        await Filesystem.writeFile({
+          path: fileName,
+          data: base64Data,
+          directory: Directory.Cache,
+        });
+        const { uri } = await Filesystem.getUri({
+          path: fileName,
+          directory: Directory.Cache,
+        });
+        await Share.share({
+          title: "Backup Lúmen",
+          files: [uri],
+          dialogTitle: "Salvar ou compartilhar backup",
+        });
+        setFeedback({ kind: "success", message: "Backup pronto para salvar ou compartilhar." });
+      } else {
+        const copy = new Uint8Array(bytes.byteLength);
+        copy.set(bytes);
+        const blob = new Blob([copy], { type: "application/x-sqlite3" });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement("a");
+        link.href = url;
+        link.download = fileName;
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        URL.revokeObjectURL(url);
+        setFeedback({ kind: "success", message: "Backup baixado com sucesso." });
+      }
     } catch {
       setFeedback({ kind: "error", message: "Não foi possível exportar o backup." });
     } finally {

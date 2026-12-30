@@ -1,7 +1,7 @@
 # Project Status — Lúmen
 
-- **Versão atual:** 1.1.1 (v1 pronta para uso pessoal)
-- **Fase atual:** Fase 7 concluída (Vitest + `npm run check`) + ajuste Android 1.1.1
+- **Versão atual:** 1.1.2 (v1 pronta para uso pessoal)
+- **Fase atual:** Fase 7 concluída (Vitest + `npm run check`) + ajustes Android 1.1.2
 
 ## O que funciona
 - Base Next.js + TS strict + Tailwind v4, exportação estática (`output: 'export'`).
@@ -14,7 +14,7 @@
 - `/ajustes`: exportar/importar backup `.sqlite` com confirmação, seletor de tema e aviso 100% local.
 - PWA: manifest, ícones 192/512 + SVG, service worker offline-first com pré-cache dos `.wasm` e do shell.
 - Capacitor 8.7.2 configurado (`app.lumen.rcu`, `webDir: out`, `androidScheme: https`) com `android/` inicializado.
-- Android: `StatusBarSync` (overlay off + cor/estilo por tema), safe-area top/bottom no header/nav e ícones adaptativos gerados em `android/app/src/main/res/mipmap-*`.
+- Android: `StatusBarSync` (overlay off + cor/estilo por tema), safe-area top/bottom no header/nav, ícones adaptativos em `android/app/src/main/res/mipmap-*` e exportação de backup via Share/Filesystem no nativo (Web mantém download por Blob).
 - Testes Vitest (Node + `sql.js` em memória): repositórios, backup `.sqlite` e métricas puras do relatório (15 testes).
 - Portão único `npm run check` (`npm test && npm run build`) antes de deploy ou `cap sync`.
 
