@@ -1,4 +1,5 @@
-import { Palette, Settings2 } from "lucide-react";
+import { ShieldCheck } from "lucide-react";
+import { SettingsPanel } from "@/components/settings/SettingsPanel";
 
 export default function AjustesPage() {
   return (
@@ -11,34 +12,15 @@ export default function AjustesPage() {
         </p>
       </section>
 
-      <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-        <section className="rounded-2xl border border-border bg-surface p-5 shadow-sm">
-          <div className="flex items-start gap-4">
-            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-accent-soft text-accent">
-              <Settings2 size={22} aria-hidden="true" />
-            </div>
-            <div className="space-y-1">
-              <p className="text-sm font-semibold text-text">Dados e backup</p>
-              <p className="text-sm leading-6 text-muted">
-                Aqui você vai encontrar backup/importação e cuidados com seus registros.
-              </p>
-            </div>
-          </div>
-        </section>
-        <section className="rounded-2xl border border-border bg-surface-muted p-5 shadow-sm">
-          <div className="flex items-start gap-4">
-            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-surface text-primary border border-border/60">
-              <Palette size={22} aria-hidden="true" />
-            </div>
-            <div className="space-y-1">
-              <p className="text-sm font-semibold text-text">Aparência</p>
-              <p className="text-sm leading-6 text-muted">
-                O tema claro/escuro já pode ser alternado no topo da tela.
-              </p>
-            </div>
-          </div>
-        </section>
-      </div>
+      <section className="flex items-start gap-3 rounded-2xl border border-border bg-accent-soft/50 p-4 text-sm leading-6 text-text">
+        <ShieldCheck size={20} aria-hidden="true" className="mt-0.5 shrink-0 text-primary" />
+        <p>
+          Seus dados ficam <strong>100% no aparelho</strong>, sem envio para servidores. Por isso, faça um
+          backup antes de trocar de celular ou limpar o navegador.
+        </p>
+      </section>
+
+      <SettingsPanel />
     </div>
   );
 }

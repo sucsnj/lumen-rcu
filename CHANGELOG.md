@@ -5,6 +5,14 @@ Todas as mudanças notáveis deste projeto serão documentadas neste arquivo.
 O formato é baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/),
 e este projeto adota versionamento semântico.
 
+## [0.6.0-alpha] - 2026-12-29
+
+### Adicionado
+- `/saude`: seção Consultas & Exames conectada ao `appointmentsRepo` com tipos segmentados (consulta/exame), data, título/médico, resultado/resumo e notas, histórico cronológico com editar/excluir e botão "Gerar relatório para consulta" (`AppointmentsSection`).
+- `/relatorio`: Modo Médico/Relatório com janelas de 30/90 dias e resumo consolidado do SQLite local (status e períodos, medicações ativas, estatísticas do diário, últimas consultas/exames e top tags alimentares), botão "Imprimir / Salvar PDF" e regras `@media print` em `globals.css` para folha limpa.
+- `/ajustes`: exportação de backup `.sqlite` (`lumen-backup-YYYY-MM-DD.sqlite`), importação com confirmação explícita e feedback, seletor de tema Claro/Escuro acessível e aviso sobre privacidade 100% local (`SettingsPanel`).
+- Versão do app para `0.6.0-alpha`.
+
 ## [0.5.0-alpha] - 2026-12-29
 
 ### Adicionado

@@ -1,4 +1,6 @@
-import { CalendarClock } from "lucide-react";
+import Link from "next/link";
+import { FileText } from "lucide-react";
+import { AppointmentsSection } from "@/components/health/AppointmentsSection";
 import { MedicationsSection } from "@/components/health/MedicationsSection";
 import { PeriodsSection } from "@/components/health/PeriodsSection";
 
@@ -18,10 +20,15 @@ export default function SaudePage() {
         <MedicationsSection />
       </div>
 
-      <section className="flex items-center gap-3 rounded-2xl border border-border bg-surface-muted p-4 text-sm text-muted">
-        <CalendarClock size={18} aria-hidden="true" className="shrink-0 text-primary" />
-        <p>Consultas &amp; Exames entram na próxima atualização.</p>
-      </section>
+      <AppointmentsSection />
+
+      <Link
+        href="/relatorio"
+        className="flex items-center justify-center gap-2 rounded-2xl bg-primary px-5 py-3.5 text-sm font-semibold text-primary-foreground transition-opacity hover:opacity-90"
+      >
+        <FileText size={18} aria-hidden="true" />
+        Gerar relatório para consulta
+      </Link>
     </div>
   );
 }

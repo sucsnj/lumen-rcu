@@ -59,3 +59,33 @@ body {
 ::selection {
   background: color-mix(in srgb, var(--primary) 25%, transparent);
 }
+
+@media print {
+  @page {
+    margin: 16mm;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    color: #1f1c1d !important;
+  }
+
+  header,
+  nav,
+  .print-hidden {
+    display: none !important;
+  }
+
+  main {
+    max-width: none !important;
+    padding: 0 !important;
+  }
+
+  .print-card {
+    background: #ffffff !important;
+    border-color: #d9d3cd !important;
+    box-shadow: none !important;
+    break-inside: avoid;
+  }
+}
