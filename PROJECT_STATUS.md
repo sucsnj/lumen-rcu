@@ -1,7 +1,7 @@
 # Project Status — Lúmen
 
-- **Versão atual:** 0.6.0-alpha
-- **Fase atual:** Fase 5 concluída (Consultas & Exames, Relatório/Modo Médico e Backup Local)
+- **Versão atual:** 1.0.0 (v1 pronta para uso pessoal)
+- **Fase atual:** Fase 6 concluída (PWA Offline-First + base Capacitor Android)
 
 ## O que funciona
 - Base Next.js + TS strict + Tailwind v4, exportação estática (`output: 'export'`).
@@ -9,13 +9,15 @@
 - Tema dark/light suave, app shell responsivo (bottom nav mobile / sidebar desktop).
 - `/diario`: registro rápido de `DailyLog` + histórico de 7 dias; `/`: resumo do dia e total de registros.
 - `/alimentacao`: refeições por data, tipos, tags de gatilho (preset + customizadas), observações e exclusão.
-- `/saude`: períodos (crise/remissão/observação), medicações ativas/finalizadas e Consultas & Exames com editar/excluir.
-- `/relatorio`: relatório consolidado para consulta (30/90 dias) do SQLite local, pronto para imprimir/PDF (`@media print`).
-- `/ajustes`: exportar/importar backup `.sqlite` com confirmação, seletor de tema e aviso de dados 100% locais.
-- Badge sutil do status atual na Home; verificação de banco e build estático passando.
+- `/saude`: períodos, medicações ativas/finalizadas e Consultas & Exames com editar/excluir.
+- `/relatorio`: relatório consolidado para consulta (30/90 dias), pronto para imprimir/PDF (`@media print`).
+- `/ajustes`: exportar/importar backup `.sqlite` com confirmação, seletor de tema e aviso 100% local.
+- PWA: manifest, ícones 192/512 + SVG, service worker offline-first com pré-cache dos `.wasm` e do shell.
+- Capacitor 8.7.2 configurado (`app.lumen.rcu`, `webDir: out`, `androidScheme: https`) com `android/` inicializado.
 
-## Pendências / Próximo passo
-- **Fase 6:** PWA (manifest, ícones, service worker) & Empacotamento Capacitor Android.
+## Próximos passos (fora da v1)
+- Gerar APK/Android App Bundle quando houver Android Studio/SDK: `npm run cap:sync` e `npm run cap:open` (ou `npx cap build android`).
+- Ajustes finos de build Android e assinatura para distribuição pessoal.
 
 ## Roadmap de fases
 - **Fase 0 — Fundação:** setup, export estático, estrutura e governança. (concluída)
@@ -24,4 +26,4 @@
 - **Fase 3 — Diário:** registro diário de sintomas/evacuações + resumo na Home. (concluída)
 - **Fase 4 — Alimentação/Saúde:** refeições, gatilhos, períodos e medicações. (concluída)
 - **Fase 5 — Consultas/PDF/Backup:** consultas, exames, modo médico e backup local. (concluída)
-- **Fase 6 — PWA & Capacitor/Android:** manifest, service worker, empacotamento e ajustes mobile.
+- **Fase 6 — PWA & Capacitor/Android:** manifest, ícones, SW offline, base Android. (concluída)

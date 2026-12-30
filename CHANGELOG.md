@@ -5,6 +5,15 @@ Todas as mudanças notáveis deste projeto serão documentadas neste arquivo.
 O formato é baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/),
 e este projeto adota versionamento semântico.
 
+## [1.0.0] - 2026-12-29
+
+### Adicionado
+- PWA offline-first: `public/manifest.webmanifest` (nome, cores, `display: standalone`, ícones 192/512), ícones sálvia/creme em `public/icons/` (`icon.svg`, `icon-192.png`, `icon-512.png`, gerados por `scripts/generate-icons.mjs` sem dependências externas) e metadados `manifest`, `themeColor`, `appleWebApp` e `viewport-fit=cover` em `src/app/layout.tsx`.
+- `public/sw.js`: pré-cache do shell de rotas, manifest, ícones e obrigatoriamente `/wasm/sql-wasm.wasm` + `/wasm/sql-wasm-browser.wasm`; cache-first para `/_next/static/`, `/wasm/` e `/icons/`; network-first com fallback nas rotas HTML; limpeza de caches antigos no `activate`.
+- `ServiceWorkerRegister`: registro seguro do service worker apenas em produção e quando `'serviceWorker' in navigator`.
+- Base Capacitor 8.7.2 (`@capacitor/core`, `@capacitor/cli`, `@capacitor/android`), `capacitor.config.ts` (`appId: app.lumen.rcu`, `webDir: out`, `server.androidScheme: https`), scripts `cap:sync` e `cap:open` e projeto nativo inicial em `android/` (`npx cap add android`).
+- Versão do app para `1.0.0` (v1 pronta para uso pessoal).
+
 ## [0.6.0-alpha] - 2026-12-29
 
 ### Adicionado
