@@ -3,9 +3,11 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { ArrowRight, CheckCircle2, NotebookPen, ShieldCheck } from "lucide-react";
-import type { BloodLevel, BristolScale, DailyLog } from "@/types/domain";
+import type { BloodLevel, BristolScale, DailyLog, DiseasePeriod } from "@/types/domain";
 import { getDailyLogByDate, listDailyLogsByDateRange } from "@/db/repositories/dailyLogsRepo";
+import { getCurrentDiseasePeriod } from "@/db/repositories/periodsRepo";
 import { formatShortDate, shiftIsoDate, todayIso } from "@/lib/date";
+import { StatusBadge } from "@/components/health/statusBadge";
 
 const BLOOD_LABELS: Record<BloodLevel, string> = {
   0: "Nenhum",
@@ -26,6 +28,7 @@ function SummaryStat({ label, value }: { label: string; value: string }) {
 export function HomeSummary() {
   const [todayLog, setTodayLog] = useState<DailyLog | null>(null);
   const [recent, setRecent] = useState<DailyLog[]>([]);
+  const [currentPeriod, setCurrentPeriod] = useState<DiseasePeriod | null>(null);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
@@ -35,10 +38,12 @@ export function HomeSummary() {
     void Promise.all([
       getDailyLogByDate(today),
       listDailyLogsByDateRange(start, today),
-    ]).then(([log, rows]) => {
+      getCurrentDiseasePeriod(),
+    ]).then(([log, rows, period]) => {
       if (!active) return;
       setTodayLog(log);
       setRecent([...rows].reverse());
+      setCurrentPeriod(period);
       setLoading(false);
     });
     return () => {
@@ -47,7 +52,14 @@ export function HomeSummary() {
   }, []);
 
   return (
-    <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+    <div className="space-y-4">
+      {!loading && currentPeriod && (
+        <div className="flex items-center gap-2 px-1">
+          <span className="text-xs text-muted">Status atual:</span>
+          <StatusBadge status={currentPeriod.status} />
+        </div>
+      )}
+      <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
       <section className="rounded-2xl border border-border bg-surface p-5 shadow-sm">
         {loading ? (
           <p className="text-sm text-muted">Carregando seu dia…</p>
@@ -156,6 +168,7 @@ export function HomeSummary() {
           Abrir diário <ArrowRight size={15} aria-hidden="true" />
         </Link>
       </section>
+      </div>
     </div>
   );
 }

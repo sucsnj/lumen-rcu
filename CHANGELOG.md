@@ -5,6 +5,15 @@ Todas as mudanças notáveis deste projeto serão documentadas neste arquivo.
 O formato é baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/),
 e este projeto adota versionamento semântico.
 
+## [0.5.0-alpha] - 2026-12-29
+
+### Adicionado
+- `/alimentacao`: registro de refeições por data (seletor `<`/`>`), tipos (café/almoço/jantar/lanche), tags de gatilho pré-definidas + customizadas, observações, lista do dia e exclusão (`MealLogManager`).
+- `/saude`: bloco de Status Atual & Períodos (crise/remissão/observação) com registro/edição/encerramento/exclusão e histórico (`PeriodsSection`).
+- `/saude`: bloco de Medicações com formulário rápido, listas de Ativas/Finalizadas, alternar ativação e excluir (`MedicationsSection`).
+- Badge sutil do status atual na Home (`StatusBadge`).
+- Versão do app para `0.5.0-alpha`.
+
 ## [0.4.0-alpha] - 2026-12-29
 
 ### Adicionado

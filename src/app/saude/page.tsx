@@ -1,4 +1,6 @@
-import { CalendarHeart, Pill } from "lucide-react";
+import { CalendarClock } from "lucide-react";
+import { MedicationsSection } from "@/components/health/MedicationsSection";
+import { PeriodsSection } from "@/components/health/PeriodsSection";
 
 export default function SaudePage() {
   return (
@@ -11,34 +13,15 @@ export default function SaudePage() {
         </p>
       </section>
 
-      <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-        <section className="rounded-2xl border border-border bg-surface p-5 shadow-sm">
-          <div className="flex items-start gap-4">
-            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-accent-soft text-accent">
-              <CalendarHeart size={22} aria-hidden="true" />
-            </div>
-            <div className="space-y-1">
-              <p className="text-sm font-semibold text-text">Períodos e consultas</p>
-              <p className="text-sm leading-6 text-muted">
-                Organize crises/remissão, consultas e exames com clareza.
-              </p>
-            </div>
-          </div>
-        </section>
-        <section className="rounded-2xl border border-border bg-surface-muted p-5 shadow-sm">
-          <div className="flex items-start gap-4">
-            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-surface text-primary border border-border/60">
-              <Pill size={22} aria-hidden="true" />
-            </div>
-            <div className="space-y-1">
-              <p className="text-sm font-semibold text-text">Medicações</p>
-              <p className="text-sm leading-6 text-muted">
-                Acompanhe tratamentos e doses sem depender de memória.
-              </p>
-            </div>
-          </div>
-        </section>
+      <div className="grid grid-cols-1 gap-6 xl:grid-cols-2">
+        <PeriodsSection />
+        <MedicationsSection />
       </div>
+
+      <section className="flex items-center gap-3 rounded-2xl border border-border bg-surface-muted p-4 text-sm text-muted">
+        <CalendarClock size={18} aria-hidden="true" className="shrink-0 text-primary" />
+        <p>Consultas &amp; Exames entram na próxima atualização.</p>
+      </section>
     </div>
   );
 }
