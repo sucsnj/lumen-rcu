@@ -1,14 +1,15 @@
 # Project Status — Lúmen
 
-- **Versão atual:** 0.3.0-alpha
+- **Versão atual:** 0.3.1-alpha
 - **Fase atual:** Fase 2 concluída (UI base e tema)
 
 ## O que funciona
-- Base Next.js + TS strict + Tailwind, exportação estática (`output: 'export'`).
+- Base Next.js + TS strict + Tailwind v4, exportação estática (`output: 'export'`).
 - Banco local SQLite via `sql.js` (WASM) com persistência IndexedDB e repositórios CRUD.
 - Tema dark/light com tokens semânticos (sálvia/terracota), persistência em `localStorage` e script anti-flash.
-- App shell mobile-first: header, navegação inferior fixa (5 abas) e layout centralizado.
-- Páginas-casca: Hoje, Diário, Alimentação, Saúde, Ajustes.
+- Tema claro suavizado (areia/linho) com bordas mais legíveis; dark preservado.
+- App shell responsivo: mobile com bottom nav; desktop com sidebar lateral e conteúdo em `max-w-5xl`.
+- Páginas-casca: Hoje, Diário, Alimentação, Saúde, Ajustes (cards em grid no desktop).
 - Verificação de banco (`scripts/verify-db.mjs`) e build estático passando.
 
 ## Pendências / Próximo passo

@@ -5,6 +5,14 @@ Todas as mudanças notáveis deste projeto serão documentadas neste arquivo.
 O formato é baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/),
 e este projeto adota versionamento semântico.
 
+## [0.3.1-alpha] - 2026-12-29
+
+### Alterado
+- Tema claro suavizado (fundo areia/linho, superfícies off-white e bordas mais visíveis) para reduzir brilho/contraste excessivo.
+- Layout responsivo: mobile mantém bottom nav fixa; desktop usa sidebar lateral fixa e conteúdo com `max-w-5xl`.
+- Páginas-casca com grid responsivo em telas médias/grandes.
+- Versão do app para `0.3.1-alpha`.
+
 ## [0.3.0-alpha] - 2026-12-29
 
 ### Adicionado
